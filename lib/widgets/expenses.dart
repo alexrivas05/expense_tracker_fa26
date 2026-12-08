@@ -20,12 +20,12 @@ class _ExpensesState extends State<Expenses> {
     });
   }
 
-    void _removeExpense(Expense expense) {
+  void _removeExpense(Expense expense) {
     final expenseIndex = _registeredExpenses.indexOf(expense);
     setState(() {
       _registeredExpenses.remove(expense);
     });
-   
+
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -73,17 +73,21 @@ class _ExpensesState extends State<Expenses> {
 
   @override
   Widget build(BuildContext context) {
-  
-  Widget mainContent = const Center(
-    child: Text("No Expenses found. Click + to add one!"),
-  );
+    print("width ${MediaQuery.of(context).size.width}");
+    print("Height ${MediaQuery.of(context).size.height}");
+    final width = MediaQuery.of(context).size.width;
 
-  if (_registeredExpenses.isNotEmpty) {
-    mainContent = ExpensesList(
-      onRemoveExpense: _removeExpense,
-      expenses: _registeredExpenses,
+    Widget mainContent = const Center(
+      child: Text("No Expenses found. Click + to add one!"),
     );
-  }
+
+    if (_registeredExpenses.isNotEmpty) {
+      mainContent = ExpensesList(
+        onRemoveExpense: _removeExpense,
+        expenses: _registeredExpenses,
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text("Expense Tracker"),
@@ -93,7 +97,7 @@ class _ExpensesState extends State<Expenses> {
       ),
       body: Column(
         children: [
-          Chart(expenses:_registeredExpenses),
+          Chart(expenses: _registeredExpenses),
           Expanded(
             child: ExpensesList(
               onRemoveExpense: _removeExpense,
